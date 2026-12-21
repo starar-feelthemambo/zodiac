@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>ZODIAC VIBE — гороскоп для своих</title>
+<title>Zodiac Machine — гороскоп-автомат</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,6 @@
     position: relative;
   }
 
-  /* Декоративные элементы на фоне */
   .bg-decor {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
@@ -73,17 +72,15 @@
     min-height: 100vh;
   }
 
-  /* Шапка */
   .header {
     text-align: center;
-    padding: 30px 0 20px;
-    position: relative;
+    padding: 20px 0 10px;
   }
 
   .logo {
     font-family: 'Unbounded', sans-serif;
     font-weight: 900;
-    font-size: 52px;
+    font-size: 48px;
     line-height: 0.9;
     color: var(--chocolate);
     letter-spacing: -2px;
@@ -108,93 +105,249 @@
 
   .subtitle {
     font-family: 'Unbounded', sans-serif;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 3px;
     color: var(--terracotta);
-    margin-top: 12px;
+    margin-top: 10px;
     font-weight: 700;
     text-transform: uppercase;
   }
 
-  .date-badge {
-    display: inline-block;
-    background: var(--chocolate);
-    color: var(--electric-yellow);
-    padding: 10px 24px;
-    border-radius: 50px;
-    font-weight: 800;
-    font-size: 13px;
-    margin-top: 16px;
-    transform: rotate(1deg);
-    box-shadow: 6px 6px 0 var(--hot-pink);
-    border: 3px solid var(--chocolate);
-  }
-
-  /* Сетка знаков */
-  .zodiac-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 32px;
-  }
-
-  .zodiac-card {
-    background: white;
-    border-radius: 20px;
-    padding: 20px 8px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    border: 3px solid var(--chocolate);
+  /* Автомат */
+  .machine-container {
+    margin-top: 30px;
     position: relative;
-    box-shadow: 5px 5px 0 var(--chocolate);
   }
 
-  .zodiac-card:active {
-    transform: translate(3px, 3px);
-    box-shadow: 2px 2px 0 var(--chocolate);
+  .machine {
+    background: white;
+    border-radius: 40px;
+    padding: 30px 20px;
+    border: 5px solid var(--chocolate);
+    box-shadow: 8px 8px 0 var(--chocolate);
+    position: relative;
+    overflow: hidden;
   }
 
-  .zodiac-card::before {
-    content: '';
+  .machine-top {
     position: absolute;
-    inset: -3px;
-    border-radius: 23px;
-    background: linear-gradient(135deg, var(--hot-pink), var(--electric-yellow));
-    z-index: -1;
-    opacity: 0;
-    transition: opacity 0.2s;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--hot-pink) 0px,
+      var(--hot-pink) 20px,
+      var(--electric-yellow) 20px,
+      var(--electric-yellow) 40px,
+      var(--acid-green) 40px,
+      var(--acid-green) 60px
+    );
   }
 
-  .zodiac-card:hover::before { opacity: 1; }
-
-  .zodiac-emoji {
-    font-size: 48px;
-    display: block;
-    margin-bottom: 8px;
-    filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.2));
-  }
-
-  .zodiac-name {
+  .machine-title {
     font-family: 'Unbounded', sans-serif;
     font-weight: 900;
-    font-size: 13px;
-    color: var(--chocolate);
-    letter-spacing: 0.5px;
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 20px;
     text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--chocolate);
   }
 
-  .zodiac-dates {
-    font-size: 10px;
-    color: #888;
-    margin-top: 4px;
+  /* Стеклянная часть с капсулами */
+  .glass-container {
+    background: linear-gradient(135deg, #E0F2F9 0%, #F0E8FF 100%);
+    border-radius: 30px;
+    padding: 20px;
+    border: 4px solid var(--chocolate);
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+  }
+
+  .glass-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .capsules {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .capsule {
+    width: 50px;
+    height: 60px;
+    border-radius: 25px 25px 15px 15px;
+    border: 3px solid var(--chocolate);
+    position: relative;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: transform 0.2s;
+  }
+
+  .capsule::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: rgba(255,255,255,0.4);
+    border-radius: 22px 22px 0 0;
+  }
+
+  .capsule:nth-child(1) { background: #FF6B9D; }
+  .capsule:nth-child(2) { background: #FFB84D; }
+  .capsule:nth-child(3) { background: #FFD93D; }
+  .capsule:nth-child(4) { background: #6BCF7F; }
+  .capsule:nth-child(5) { background: #4ECDC4; }
+  .capsule:nth-child(6) { background: #45B7D1; }
+  .capsule:nth-child(7) { background: #96CEB4; }
+  .capsule:nth-child(8) { background: #DDA0DD; }
+  .capsule:nth-child(9) { background: #FF69B4; }
+  .capsule:nth-child(10) { background: #FF8C69; }
+  .capsule:nth-child(11) { background: #87CEEB; }
+  .capsule:nth-child(12) { background: #9370DB; }
+
+  /* Кнопка автомата */
+  .button-container {
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .machine-button {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--hot-pink) 0%, var(--terracotta) 100%);
+    border: 5px solid var(--chocolate);
+    box-shadow: 6px 6px 0 var(--chocolate);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+  }
+
+  .machine-button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 3px 3px 0 var(--chocolate);
+  }
+
+  .machine-button::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+  }
+
+  .button-text {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    line-height: 1.2;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tap-counter {
+    margin-top: 15px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--chocolate);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .tap-counter span {
+    color: var(--hot-pink);
+    font-size: 24px;
+  }
+
+  /* Лоток для капсулы */
+  .tray {
+    margin-top: 20px;
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 20px;
+    border: 4px solid var(--chocolate);
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tray-empty {
+    font-family: 'Unbounded', sans-serif;
     font-weight: 700;
+    font-size: 14px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .falling-capsule {
+    width: 60px;
+    height: 70px;
+    border-radius: 30px 30px 20px 20px;
+    border: 4px solid var(--chocolate);
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+    animation: fall 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  @keyframes fall {
+    0% {
+      top: -100px;
+      opacity: 0;
+      transform: rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      top: 15px;
+      transform: rotate(360deg);
+    }
   }
 
   /* Экран гороскопа */
   .horoscope-screen {
     display: none;
-    animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .horoscope-screen.active { display: block; }
@@ -227,7 +380,6 @@
     box-shadow: 2px 2px 0 var(--chocolate);
   }
 
-  /* Главная карточка гороскопа */
   .horoscope-card {
     background: white;
     border-radius: 32px;
@@ -238,7 +390,6 @@
     overflow: hidden;
   }
 
-  /* Декоративная полоса сверху */
   .top-stripe {
     position: absolute;
     top: 0;
@@ -256,10 +407,28 @@
     );
   }
 
+  .dopamine-badge {
+    position: absolute;
+    top: 20px;
+    right: -10px;
+    background: var(--hot-pink);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 50px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    transform: rotate(15deg);
+    box-shadow: 3px 3px 0 var(--chocolate);
+    border: 3px solid var(--chocolate);
+    z-index: 2;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
   .sign-header {
     text-align: center;
     margin-top: 20px;
-    position: relative;
   }
 
   .sign-emoji-big {
@@ -295,33 +464,18 @@
     letter-spacing: 2px;
   }
 
-  /* Блоки внутри карточки */
   .info-block {
     margin-top: 24px;
     padding: 20px;
     border-radius: 20px;
-    position: relative;
     border: 3px solid var(--chocolate);
     box-shadow: 4px 4px 0 var(--chocolate);
   }
 
-  .info-block.vibe {
-    background: var(--electric-yellow);
-  }
-
-  .info-block.prediction {
-    background: var(--hot-pink);
-    color: white;
-  }
-
-  .info-block.advice {
-    background: var(--acid-green);
-  }
-
-  .info-block.lucky {
-    background: var(--deep-purple);
-    color: white;
-  }
+  .info-block.vibe { background: var(--electric-yellow); }
+  .info-block.prediction { background: var(--hot-pink); color: white; }
+  .info-block.advice { background: var(--acid-green); }
+  .info-block.lucky { background: var(--deep-purple); color: white; }
 
   .info-label {
     font-family: 'Unbounded', sans-serif;
@@ -330,20 +484,13 @@
     font-weight: 900;
     margin-bottom: 8px;
     text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
 
   .info-block.prediction .info-label,
-  .info-block.lucky .info-label {
-    color: var(--electric-yellow);
-  }
+  .info-block.lucky .info-label { color: var(--electric-yellow); }
 
   .info-block.vibe .info-label,
-  .info-block.advice .info-label {
-    color: var(--chocolate);
-  }
+  .info-block.advice .info-label { color: var(--chocolate); }
 
   .info-text {
     font-size: 18px;
@@ -352,14 +499,10 @@
   }
 
   .info-block.prediction .info-text,
-  .info-block.lucky .info-text {
-    color: white;
-  }
+  .info-block.lucky .info-text { color: white; }
 
   .info-block.vibe .info-text,
-  .info-block.advice .info-text {
-    color: var(--chocolate);
-  }
+  .info-block.advice .info-text { color: var(--chocolate); }
 
   .info-text.big {
     font-size: 24px;
@@ -367,7 +510,6 @@
     font-weight: 900;
   }
 
-  /* Кнопки действий */
   .actions {
     display: flex;
     gap: 12px;
@@ -394,57 +536,12 @@
     box-shadow: 2px 2px 0 var(--chocolate);
   }
 
-  .action-btn.share {
-    background: var(--terracotta);
-    color: white;
-  }
+  .action-btn.share { background: var(--terracotta); color: white; }
+  .action-btn.random { background: var(--electric-yellow); color: var(--chocolate); }
 
-  .action-btn.random {
-    background: var(--electric-yellow);
-    color: var(--chocolate);
-  }
-
-  /* Стикер "100% ДОФАМИН" */
-  .dopamine-badge {
-    position: absolute;
-    top: 20px;
-    right: -10px;
-    background: var(--hot-pink);
-    color: white;
-    padding: 10px 16px;
-    border-radius: 50px;
-    font-family: 'Unbounded', sans-serif;
-    font-size: 11px;
-    font-weight: 900;
-    transform: rotate(15deg);
-    box-shadow: 3px 3px 0 var(--chocolate);
-    border: 3px solid var(--chocolate);
-    z-index: 2;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  /* Декоративные звёзды */
-  .star-decor {
-    position: absolute;
-    font-size: 28px;
-    opacity: 0.9;
-    animation: rotate 4s linear infinite;
-  }
-
-  @keyframes rotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  .star-1 { top: 30px; left: 20px; }
-  .star-2 { bottom: 30px; right: 20px; animation-direction: reverse; }
-
-  /* Адаптив */
   @media (max-width: 360px) {
-    .logo { font-size: 44px; }
-    .zodiac-grid { gap: 8px; }
-    .zodiac-emoji { font-size: 40px; }
+    .logo { font-size: 40px; }
+    .capsule { width: 45px; height: 55px; font-size: 20px; }
     .sign-name-big { font-size: 36px; }
   }
 </style>
@@ -454,26 +551,43 @@
 <div class="bg-decor"></div>
 
 <div class="app">
-  <!-- Главный экран -->
+  <!-- Главный экран с автоматом -->
   <div id="mainScreen" class="main-screen">
     <div class="header">
-      <div class="logo">ZODIAC<br>VIBE</div>
-      <div class="subtitle">гороскоп для своих</div>
-      <div class="date-badge" id="todayDate"></div>
+      <div class="logo">ZODIAC<br>MACHINE</div>
+      <div class="subtitle">гороскоп-автомат</div>
     </div>
 
-    <div class="zodiac-grid" id="zodiacGrid"></div>
+    <div class="machine-container">
+      <div class="machine">
+        <div class="machine-top"></div>
+        <div class="machine-title">Выбери свой знак</div>
+        
+        <div class="glass-container">
+          <div class="capsules" id="capsulesGrid"></div>
+        </div>
+
+        <div class="button-container">
+          <button class="machine-button" id="machineButton" onclick="tapMachine()">
+            <div class="button-text">ТАПНИ<br>3 РАЗА</div>
+          </button>
+          <div class="tap-counter">Тапов: <span id="tapCount">0</span>/3</div>
+        </div>
+
+        <div class="tray" id="tray">
+          <div class="tray-empty">Здесь появится твоя капсула</div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Экран гороскопа -->
   <div id="horoscopeScreen" class="horoscope-screen">
-    <button class="back-btn" onclick="showMain()">← Назад</button>
+    <button class="back-btn" onclick="showMain()">← Назад к автомату</button>
 
     <div class="horoscope-card">
       <div class="top-stripe"></div>
       <div class="dopamine-badge">100% ДОФАМИН</div>
-      <div class="star-decor star-1">⚡</div>
-      <div class="star-decor star-2">✨</div>
 
       <div class="sign-header">
         <span class="sign-emoji-big" id="signEmoji"></span>
@@ -532,125 +646,31 @@
   ];
 
   const predictions = {
-    aries: [
-      "Сегодня ты — главный мем этого дня. Даже если никто не лайкнул, звёзды видели.",
-      "Импульсивность сегодня — твоя суперсила. Не думай, делай. Потом разберёшься (или нет).",
-      "Кто-то попытается тебя спровоцировать. Не ведись. Ты выше этого. Ну, почти.",
-      "Энергии хватит на три дня вперёд. Используй с умом. Или не используй — тоже вариант.",
-      "Сегодня идеальный день, чтобы начать то, что откладывал вечность. Даже если это просто уборка."
-    ],
-    taurus: [
-      "Комфорт сегодня важнее амбиций. Закажи ту еду, не готовь. Ты заслужил.",
-      "Финансовый совет дня: не покупай то, что не нужно. Но если очень хочется — покупай.",
-      "Кто-то оценит твою стабильность. Может быть, это ты сам. Тоже считается.",
-      "Сегодня день маленьких удовольствий. Кофе, плед, сериал. Идеальный план.",
-      "Упрямство сегодня работает на тебя. Не сдавайся, даже если все вокруг сдались."
-    ],
-    gemini: [
-      "Сегодня ты будешь везде и сразу. Это нормально. Это ты.",
-      "Двойственность сегодня — фича, не баг. Используй обе стороны себя.",
-      "Кто-то поймёт тебя неправильно. Объяснять не стоит. Они разберутся. Или нет.",
-      "Социальная батарейка на максимуме. Иди туда, где люди. Или не иди. Тоже вариант.",
-      "Сегодня день случайных знакомств и странных сообщений. Будь открыт ко всему."
-    ],
-    cancer: [
-      "Эмоции сегодня — твой компас. Слушай их, даже если они говорят странное.",
-      "Дом сегодня важнее всего. Даже если дом — это кровать. Особенно если кровать.",
-      "Кто-то из прошлого может напомнить о себе. Реши сам, нужно ли это тебе.",
-      "Забота о себе сегодня — не эгоизм, а необходимость. Наполнись сначала сам.",
-      "Интуиция на максимуме. Если что-то чувствуешь — это правда. Доверяй себе."
-    ],
-    leo: [
-      "Сегодня все смотрят на тебя. Даже если нет. Но ты-то знаешь.",
-      "Творческая энергия прёт. Используй её, пока не закончилась. А она не закончится.",
-      "Щедрость сегодня окупится. Поделись чем-то — вниманием, едой, мемом.",
-      "Ты сегодня магнит для комплиментов. Принимай с достоинством. Ты это заслужил.",
-      "Лидерство сегодня естественно. Не бойся брать ответственность. Ты справишься."
-    ],
-    virgo: [
-      "Перфекционизм сегодня — враг. Сделано лучше, чем идеально. Помни это.",
-      "Детали сегодня важны, но не зацикливайся. Большая картина тоже существует.",
-      "Кто-то оценит твою организованность. Может быть, это ты сам. Тоже победа.",
-      "Сегодня день маленьких улучшений. Не грандиозных планов, а маленьких шагов.",
-      "Критика сегодня конструктивна. Даже если звучит резко. Прислушайся."
-    ],
-    libra: [
-      "Баланс сегодня — ключ ко всему. Не перекашивайся ни в какую сторону.",
-      "Красота сегодня спасёт мир. Или хотя бы твой день. Одевайся красиво.",
-      "Партнёрство сегодня важнее соло-выступлений. Найди союзника.",
-      "Нерешительность сегодня нормальна. Не торопись с выбором. Всё придёт.",
-      "Гармония сегодня внутри тебя. Не ищи её снаружи. Она уже там."
-    ],
-    scorpio: [
-      "Интенсивность сегодня — твоя норма. Не извиняйся за это.",
-      "Тайны сегодня раскрываются. Может быть, твои. Может быть, чужие. Будь готов.",
-      "Трансформация сегодня неизбежна. Прими её. Станешь сильнее.",
-      "Страсть сегодня направь в дело. В любое. Главное — не в деструктив.",
-      "Доверие сегодня — валюта. Давай его тем, кто заслужил. Не всем подряд."
-    ],
-    sagittarius: [
-      "Свобода сегодня важнее стабильности. Не ограничивай себя.",
-      "Приключение сегодня может быть маленьким. Новый маршрут, новая еда, новый подкаст.",
-      "Оптимизм сегодня заразителен. Делись им. Мир нуждается в этом.",
-      "Философские мысли сегодня приходят сами. Записывай. Потом пригодится.",
-      "Дальние планы сегодня работают. Мечтай масштабно. Звёзды поддерживают."
-    ],
-    capricorn: [
-      "Амбиции сегодня работают на тебя. Двигайся вперёд, даже медленно.",
-      "Дисциплина сегодня — не враг, а друг. Используй её мудро.",
-      "Успех сегодня ближе, чем кажется. Не сдавайся на финишной прямой.",
-      "Ответственность сегодня тяжела, но ты справишься. Ты всегда справляешься.",
-      "Долгосрочные планы сегодня важнее сиюминутных удовольствий. Но не забывай и о них."
-    ],
-    aquarius: [
-      "Неординарность сегодня — твоя сила. Будь собой, даже если странно.",
-      "Идеи сегодня приходят потоком. Записывай все. Потом отберёшь лучшие.",
-      "Дружба сегодня важнее романтики. Позвони тем, кто дорог.",
-      "Бунтарство сегодня конструктивно. Меняй то, что не работает. Даже если все привыкли.",
-      "Будущее сегодня ближе, чем кажется. Думай наперёд. Планируй смело."
-    ],
-    pisces: [
-      "Мечтательность сегодня — не слабость, а суперсила. Используй её.",
-      "Интуиция сегодня на максимуме. Слушай внутренний голос. Он знает.",
-      "Творчество сегодня течёт само. Не мешай ему. Просто будь каналом.",
-      "Эмпатия сегодня сильна. Помогай другим, но не забывай о себе.",
-      "Границы сегодня важны. Не растворяйся в других. Оставайся собой."
-    ]
+    aries: ["Сегодня ты — главный мем этого дня. Даже если никто не лайкнул, звёзды видели.", "Импульсивность сегодня — твоя суперсила. Не думай, делай. Потом разберёшься (или нет).", "Кто-то попытается тебя спровоцировать. Не ведись. Ты выше этого. Ну, почти.", "Энергии хватит на три дня вперёд. Используй с умом. Или не используй — тоже вариант.", "Сегодня идеальный день, чтобы начать то, что откладывал вечность. Даже если это просто уборка."],
+    taurus: ["Комфорт сегодня важнее амбиций. Закажи ту еду, не готовь. Ты заслужил.", "Финансовый совет дня: не покупай то, что не нужно. Но если очень хочется — покупай.", "Кто-то оценит твою стабильность. Может быть, это ты сам. Тоже считается.", "Сегодня день маленьких удовольствий. Кофе, плед, сериал. Идеальный план.", "Упрямство сегодня работает на тебя. Не сдавайся, даже если все вокруг сдались."],
+    gemini: ["Сегодня ты будешь везде и сразу. Это нормально. Это ты.", "Двойственность сегодня — фича, не баг. Используй обе стороны себя.", "Кто-то поймёт тебя неправильно. Объяснять не стоит. Они разберутся. Или нет.", "Социальная батарейка на максимуме. Иди туда, где люди. Или не иди. Тоже вариант.", "Сегодня день случайных знакомств и странных сообщений. Будь открыт ко всему."],
+    cancer: ["Эмоции сегодня — твой компас. Слушай их, даже если они говорят странное.", "Дом сегодня важнее всего. Даже если дом — это кровать. Особенно если кровать.", "Кто-то из прошлого может напомнить о себе. Реши сам, нужно ли это тебе.", "Забота о себе сегодня — не эгоизм, а необходимость. Наполнись сначала сам.", "Интуиция на максимуме. Если что-то чувствуешь — это правда. Доверяй себе."],
+    leo: ["Сегодня все смотрят на тебя. Даже если нет. Но ты-то знаешь.", "Творческая энергия прёт. Используй её, пока не закончилась. А она не закончится.", "Щедрость сегодня окупится. Поделись чем-то — вниманием, едой, мемом.", "Ты сегодня магнит для комплиментов. Принимай с достоинством. Ты это заслужил.", "Лидерство сегодня естественно. Не бойся брать ответственность. Ты справишься."],
+    virgo: ["Перфекционизм сегодня — враг. Сделано лучше, чем идеально. Помни это.", "Детали сегодня важны, но не зацикливайся. Большая картина тоже существует.", "Кто-то оценит твою организованность. Может быть, это ты сам. Тоже победа.", "Сегодня день маленьких улучшений. Не грандиозных планов, а маленьких шагов.", "Критика сегодня конструктивна. Даже если звучит резко. Прислушайся."],
+    libra: ["Баланс сегодня — ключ ко всему. Не перекашивайся ни в какую сторону.", "Красота сегодня спасёт мир. Или хотя бы твой день. Одевайся красиво.", "Партнёрство сегодня важнее соло-выступлений. Найди союзника.", "Нерешительность сегодня нормальна. Не торопись с выбором. Всё придёт.", "Гармония сегодня внутри тебя. Не ищи её снаружи. Она уже там."],
+    scorpio: ["Интенсивность сегодня — твоя норма. Не извиняйся за это.", "Тайны сегодня раскрываются. Может быть, твои. Может быть, чужие. Будь готов.", "Трансформация сегодня неизбежна. Прими её. Станешь сильнее.", "Страсть сегодня направь в дело. В любое. Главное — не в деструктив.", "Доверие сегодня — валюта. Давай его тем, кто заслужил. Не всем подряд."],
+    sagittarius: ["Свобода сегодня важнее стабильности. Не ограничивай себя.", "Приключение сегодня может быть маленьким. Новый маршрут, новая еда, новый подкаст.", "Оптимизм сегодня заразителен. Делись им. Мир нуждается в этом.", "Философские мысли сегодня приходят сами. Записывай. Потом пригодится.", "Дальние планы сегодня работают. Мечтай масштабно. Звёзды поддерживают."],
+    capricorn: ["Амбиции сегодня работают на тебя. Двигайся вперёд, даже медленно.", "Дисциплина сегодня — не враг, а друг. Используй её мудро.", "Успех сегодня ближе, чем кажется. Не сдавайся на финишной прямой.", "Ответственность сегодня тяжела, но ты справишься. Ты всегда справляешься.", "Долгосрочные планы сегодня важнее сиюминутных удовольствий. Но не забывай и о них."],
+    aquarius: ["Неординарность сегодня — твоя сила. Будь собой, даже если странно.", "Идеи сегодня приходят потоком. Записывай все. Потом отберёшь лучшие.", "Дружба сегодня важнее романтики. Позвони тем, кто дорог.", "Бунтарство сегодня конструктивно. Меняй то, что не работает. Даже если все привыкли.", "Будущее сегодня ближе, чем кажется. Думай наперёд. Планируй смело."],
+    pisces: ["Мечтательность сегодня — не слабость, а суперсила. Используй её.", "Интуиция сегодня на максимуме. Слушай внутренний голос. Он знает.", "Творчество сегодня течёт само. Не мешай ему. Просто будь каналом.", "Эмпатия сегодня сильна. Помогай другим, но не забывай о себе.", "Границы сегодня важны. Не растворяйся в других. Оставайся собой."]
   };
 
-  const vibes = [
-    "Сегодня твой день. Просто помни это.",
-    "Всё получится. Даже если не сразу.",
-    "Энергия дня — на твоей стороне.",
-    "Сегодня день маленьких побед.",
-    "Вселенная сегодня работает на тебя.",
-    "Ты сегодня магнит для хорошего.",
-    "День благоприятен для смелых шагов.",
-    "Сегодня всё складывается как надо.",
-    "Ты сегодня в потоке. Лови момент.",
-    "Звёзды сегодня на твоей стороне."
-  ];
-
-  const advices = [
-    "Не пиши бывшему. Даже если очень хочется.",
-    "Выпей воды. Прямо сейчас. Серьёзно.",
-    "Позвони маме. Она скучает.",
-    "Сделай то, что откладывал. Хотя бы маленькую часть.",
-    "Не сравнивай себя с другими. Ты — это ты.",
-    "Отдохни, если устал. Это не лень, это забота.",
-    "Напиши тому, о ком думаешь. Жизнь коротка.",
-    "Купи то, что давно хотел. Ты заслужил.",
-    "Прогуляйся. Свежий воздух решает.",
-    "Посмейся над собой. Это полезно."
-  ];
+  const vibes = ["Сегодня твой день. Просто помни это.", "Всё получится. Даже если не сразу.", "Энергия дня — на твоей стороне.", "Сегодня день маленьких побед.", "Вселенная сегодня работает на тебя.", "Ты сегодня магнит для хорошего.", "День благоприятен для смелых шагов.", "Сегодня всё складывается как надо.", "Ты сегодня в потоке. Лови момент.", "Звёзды сегодня на твоей стороне."];
+  const advices = ["Не пиши бывшему. Даже если очень хочется.", "Выпей воды. Прямо сейчас. Серьёзно.", "Позвони маме. Она скучает.", "Сделай то, что откладывал. Хотя бы маленькую часть.", "Не сравнивай себя с другими. Ты — это ты.", "Отдохни, если устал. Это не лень, это забота.", "Напиши тому, о ком думаешь. Жизнь коротка.", "Купи то, что давно хотел. Ты заслужил.", "Прогуляйся. Свежий воздух решает.", "Посмейся над собой. Это полезно."];
 
   let currentSign = null;
+  let tapCount = 0;
+  let selectedCapsule = null;
 
   function getDailyPrediction(signId) {
     const today = new Date();
     const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
-    const signPredictions = predictions[signId];
-    return signPredictions[dayOfYear % signPredictions.length];
+    return predictions[signId][dayOfYear % predictions[signId].length];
   }
 
   function getDailyVibe(signId) {
@@ -674,22 +694,83 @@
     return ((dayOfYear * 7 + signIndex * 3) % 99) + 1;
   }
 
-  function formatDate() {
-    const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-    const days = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
-    const today = new Date();
-    return `${today.getDate()} ${months[today.getMonth()]}, ${days[today.getDay()]}`;
-  }
-
-  function renderZodiacGrid() {
-    const grid = document.getElementById('zodiacGrid');
-    grid.innerHTML = zodiacSigns.map(sign => `
-      <div class="zodiac-card" onclick="showHoroscope('${sign.id}')">
-        <span class="zodiac-emoji">${sign.emoji}</span>
-        <div class="zodiac-name">${sign.name}</div>
-        <div class="zodiac-dates">${sign.dates}</div>
+  // Рендер капсул
+  function renderCapsules() {
+    const grid = document.getElementById('capsulesGrid');
+    grid.innerHTML = zodiacSigns.map((sign, index) => `
+      <div class="capsule" onclick="selectCapsule(${index})" data-index="${index}">
+        ${sign.emoji}
       </div>
     `).join('');
+  }
+
+  // Выбор капсулы
+  function selectCapsule(index) {
+    selectedCapsule = zodiacSigns[index];
+    
+    // Визуальный фидбек
+    document.querySelectorAll('.capsule').forEach((cap, i) => {
+      if (i === index) {
+        cap.style.transform = 'scale(1.1)';
+        cap.style.boxShadow = '5px 5px 0 var(--chocolate)';
+      } else {
+        cap.style.transform = 'scale(1)';
+        cap.style.boxShadow = '3px 3px 0 rgba(0,0,0,0.2)';
+      }
+    });
+
+    if (tg?.HapticFeedback) {
+      tg.HapticFeedback.impactOccurred('light');
+    }
+  }
+
+  // Тап по кнопке автомата
+  function tapMachine() {
+    if (!selectedCapsule) {
+      alert('Сначала выбери капсулу со своим знаком! 👆');
+      return;
+    }
+
+    tapCount++;
+    document.getElementById('tapCount').textContent = tapCount;
+
+    // Анимация кнопки
+    const button = document.getElementById('machineButton');
+    button.style.transform = 'translate(3px, 3px)';
+    button.style.boxShadow = '3px 3px 0 var(--chocolate)';
+    setTimeout(() => {
+      button.style.transform = '';
+      button.style.boxShadow = '';
+    }, 100);
+
+    if (tg?.HapticFeedback) {
+      tg.HapticFeedback.impactOccurred('light');
+    }
+
+    if (tapCount >= 3) {
+      setTimeout(() => dropCapsule(), 300);
+    }
+  }
+
+  // Падение капсулы
+  function dropCapsule() {
+    const tray = document.getElementById('tray');
+    tray.innerHTML = '';
+
+    const capsule = document.createElement('div');
+    capsule.className = 'falling-capsule';
+    capsule.textContent = selectedCapsule.emoji;
+    capsule.style.background = getComputedStyle(document.querySelector(`.capsule[data-index="${zodiacSigns.indexOf(selectedCapsule)}"]`)).background;
+    
+    tray.appendChild(capsule);
+
+    if (tg?.HapticFeedback) {
+      tg.HapticFeedback.impactOccurred('heavy');
+    }
+
+    setTimeout(() => {
+      showHoroscope(selectedCapsule.id);
+    }, 1500);
   }
 
   function showHoroscope(signId) {
@@ -707,27 +788,28 @@
     document.getElementById('mainScreen').style.display = 'none';
     document.getElementById('horoscopeScreen').classList.add('active');
 
-    if (tg?.HapticFeedback) {
-      tg.HapticFeedback.impactOccurred('light');
-    }
-
     window.scrollTo(0, 0);
   }
 
   function showMain() {
     document.getElementById('horoscopeScreen').classList.remove('active');
     document.getElementById('mainScreen').style.display = 'block';
-
-    if (tg?.HapticFeedback) {
-      tg.HapticFeedback.impactOccurred('light');
-    }
+    
+    // Сброс
+    tapCount = 0;
+    selectedCapsule = null;
+    document.getElementById('tapCount').textContent = '0';
+    document.getElementById('tray').innerHTML = '<div class="tray-empty">Здесь появится твоя капсула</div>';
+    document.querySelectorAll('.capsule').forEach(cap => {
+      cap.style.transform = 'scale(1)';
+      cap.style.boxShadow = '3px 3px 0 rgba(0,0,0,0.2)';
+    });
   }
 
   function shareHoroscope() {
     if (!currentSign) return;
-
-    const text = `🔮 ${currentSign.name} на сегодня:\n\n${getDailyPrediction(currentSign.id)}\n\nВайб дня: ${getDailyVibe(currentSign.id)}\nСовет: ${getDailyAdvice(currentSign.id)}\nЧисло удачи: ${getLuckyNumber(currentSign.id)}\n\n#ZodiacVibe #гороскоп`;
-
+    const text = `🔮 ${currentSign.name} на сегодня:\n\n${getDailyPrediction(currentSign.id)}\n\nВайб дня: ${getDailyVibe(currentSign.id)}\nСовет: ${getDailyAdvice(currentSign.id)}\nЧисло удачи: ${getLuckyNumber(currentSign.id)}\n\n#ZodiacMachine #гороскоп`;
+    
     navigator.clipboard?.writeText(text).then(() => {
       if (tg?.HapticFeedback) {
         tg.HapticFeedback.notificationOccurred('success');
@@ -739,14 +821,9 @@
   function randomSign() {
     const randomId = zodiacSigns[Math.floor(Math.random() * zodiacSigns.length)].id;
     showHoroscope(randomId);
-
-    if (tg?.HapticFeedback) {
-      tg.HapticFeedback.impactOccurred('medium');
-    }
   }
 
-  document.getElementById('todayDate').textContent = formatDate();
-  renderZodiacGrid();
+  renderCapsules();
 </script>
 
 </body>
