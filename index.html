@@ -40,10 +40,9 @@
   .bg-decor::before {
     content: '';
     position: absolute;
-    top: -50px;
-    right: -50px;
-    width: 200px;
-    height: 200px;
+    top: -50px; right: -50px;
+    width: clamp(150px, 40vw, 200px);
+    height: clamp(150px, 40vw, 200px);
     background: var(--electric-yellow);
     border-radius: 50%;
     opacity: 0.3;
@@ -53,10 +52,9 @@
   .bg-decor::after {
     content: '';
     position: absolute;
-    bottom: -50px;
-    left: -50px;
-    width: 250px;
-    height: 250px;
+    bottom: -50px; left: -50px;
+    width: clamp(180px, 50vw, 250px);
+    height: clamp(180px, 50vw, 250px);
     background: var(--hot-pink);
     border-radius: 50%;
     opacity: 0.2;
@@ -68,33 +66,33 @@
     z-index: 1;
     max-width: 480px;
     margin: 0 auto;
-    padding: 20px 16px 40px;
+    padding: 16px 14px 40px;
     min-height: 100vh;
   }
 
   .header {
     text-align: center;
-    padding: 20px 0 10px;
+    padding: 10px 0 8px;
   }
 
   .logo {
     font-family: 'Unbounded', sans-serif;
     font-weight: 900;
-    font-size: 48px;
+    font-size: clamp(32px, 9vw, 48px);
     line-height: 0.9;
     color: var(--chocolate);
-    letter-spacing: -2px;
+    letter-spacing: -1px;
     transform: rotate(-2deg);
-    text-shadow: 4px 4px 0 var(--electric-yellow);
+    text-shadow: 3px 3px 0 var(--electric-yellow);
     position: relative;
   }
 
   .logo::after {
     content: '✨';
     position: absolute;
-    top: -10px;
-    right: -30px;
-    font-size: 32px;
+    top: -8px;
+    right: -24px;
+    font-size: clamp(20px, 5vw, 32px);
     animation: sparkle 2s ease-in-out infinite;
   }
 
@@ -105,200 +103,174 @@
 
   .subtitle {
     font-family: 'Unbounded', sans-serif;
-    font-size: 11px;
+    font-size: clamp(9px, 2.5vw, 11px);
     letter-spacing: 3px;
     color: var(--terracotta);
-    margin-top: 10px;
+    margin-top: 8px;
     font-weight: 700;
     text-transform: uppercase;
   }
 
   /* Автомат */
   .machine-container {
-    margin-top: 30px;
+    margin-top: 20px;
     position: relative;
   }
 
   .machine {
     background: white;
-    border-radius: 40px;
-    padding: 30px 20px;
-    border: 5px solid var(--chocolate);
-    box-shadow: 8px 8px 0 var(--chocolate);
+    border-radius: clamp(24px, 6vw, 40px);
+    padding: clamp(16px, 4vw, 30px) clamp(12px, 3vw, 20px);
+    border: 4px solid var(--chocolate);
+    box-shadow: 6px 6px 0 var(--chocolate);
     position: relative;
     overflow: hidden;
   }
 
   .machine-top {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 10px;
+    top: 0; left: 0; right: 0;
+    height: 8px;
     background: repeating-linear-gradient(
       90deg,
-      var(--hot-pink) 0px,
-      var(--hot-pink) 20px,
-      var(--electric-yellow) 20px,
-      var(--electric-yellow) 40px,
-      var(--acid-green) 40px,
-      var(--acid-green) 60px
+      var(--hot-pink) 0px, var(--hot-pink) 20px,
+      var(--electric-yellow) 20px, var(--electric-yellow) 40px,
+      var(--acid-green) 40px, var(--acid-green) 60px
     );
   }
 
   .machine-title {
     font-family: 'Unbounded', sans-serif;
     font-weight: 900;
-    font-size: 20px;
+    font-size: clamp(13px, 3.5vw, 18px);
     text-align: center;
-    margin-bottom: 20px;
+    margin: 14px 0 12px;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     color: var(--chocolate);
   }
 
   /* Стеклянная часть с капсулами */
   .glass-container {
     background: linear-gradient(135deg, #E0F2F9 0%, #F0E8FF 100%);
-    border-radius: 30px;
-    padding: 20px;
-    border: 4px solid var(--chocolate);
+    border-radius: clamp(16px, 4vw, 24px);
+    padding: clamp(10px, 2.5vw, 16px);
+    border: 3px solid var(--chocolate);
     position: relative;
-    height: 200px;
     overflow: hidden;
   }
 
   .glass-container::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 50%);
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.5) 0%, transparent 40%, rgba(255,255,255,0.2) 60%, transparent 100%);
     pointer-events: none;
+    animation: glassShine 4s ease-in-out infinite;
+  }
+
+  @keyframes glassShine {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
   }
 
   .capsules {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(6px, 1.5vw, 10px);
     position: relative;
     z-index: 1;
   }
 
   .capsule {
-    width: 50px;
-    height: 60px;
-    border-radius: 25px 25px 15px 15px;
-    border: 3px solid var(--chocolate);
+    aspect-ratio: 3/4;
+    border-radius: 40% 40% 30% 30%;
+    border: 2.5px solid var(--chocolate);
     position: relative;
-    box-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
-    transition: transform 0.2s;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: capsuleFloat 3s ease-in-out infinite;
+  }
+
+  .capsule:nth-child(1) { animation-delay: 0s; }
+  .capsule:nth-child(2) { animation-delay: 0.3s; }
+  .capsule:nth-child(3) { animation-delay: 0.6s; }
+  .capsule:nth-child(4) { animation-delay: 0.9s; }
+  .capsule:nth-child(5) { animation-delay: 1.2s; }
+  .capsule:nth-child(6) { animation-delay: 1.5s; }
+  .capsule:nth-child(7) { animation-delay: 1.8s; }
+  .capsule:nth-child(8) { animation-delay: 2.1s; }
+  .capsule:nth-child(9) { animation-delay: 2.4s; }
+  .capsule:nth-child(10) { animation-delay: 2.7s; }
+  .capsule:nth-child(11) { animation-delay: 3s; }
+  .capsule:nth-child(12) { animation-delay: 0.4s; }
+
+  @keyframes capsuleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
   }
 
   .capsule::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 50%;
+    top: 0; left: 0; right: 0;
+    height: 45%;
     background: rgba(255,255,255,0.4);
-    border-radius: 22px 22px 0 0;
+    border-radius: 40% 40% 0 0;
   }
 
-  .capsule:nth-child(1) { background: #FF6B9D; }
-  .capsule:nth-child(2) { background: #FFB84D; }
-  .capsule:nth-child(3) { background: #FFD93D; }
-  .capsule:nth-child(4) { background: #6BCF7F; }
-  .capsule:nth-child(5) { background: #4ECDC4; }
-  .capsule:nth-child(6) { background: #45B7D1; }
-  .capsule:nth-child(7) { background: #96CEB4; }
-  .capsule:nth-child(8) { background: #DDA0DD; }
-  .capsule:nth-child(9) { background: #FF69B4; }
-  .capsule:nth-child(10) { background: #FF8C69; }
-  .capsule:nth-child(11) { background: #87CEEB; }
-  .capsule:nth-child(12) { background: #9370DB; }
-
-  /* Кнопка автомата */
-  .button-container {
-    margin-top: 20px;
-    text-align: center;
+  .capsule.selected {
+    transform: scale(1.08) !important;
+    box-shadow: 0 0 0 3px var(--chocolate), 4px 4px 0 var(--chocolate);
+    animation: capsulePulse 1s ease-in-out infinite;
   }
 
-  .machine-button {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--hot-pink) 0%, var(--terracotta) 100%);
-    border: 5px solid var(--chocolate);
-    box-shadow: 6px 6px 0 var(--chocolate);
-    cursor: pointer;
-    position: relative;
-    transition: all 0.1s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto;
+  @keyframes capsulePulse {
+    0%, 100% { transform: scale(1.08); }
+    50% { transform: scale(1.12); }
   }
 
-  .machine-button:active {
-    transform: translate(3px, 3px);
-    box-shadow: 3px 3px 0 var(--chocolate);
-  }
-
-  .machine-button::before {
-    content: '';
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.2);
-  }
-
-  .button-text {
-    font-family: 'Unbounded', sans-serif;
-    font-weight: 900;
-    font-size: 14px;
-    color: white;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    text-align: center;
-    line-height: 1.2;
+  .capsule-emoji {
+    font-size: clamp(18px, 5vw, 26px);
     position: relative;
     z-index: 1;
+    filter: drop-shadow(1px 1px 0 rgba(0,0,0,0.2));
   }
 
-  .tap-counter {
-    margin-top: 15px;
+  .capsule-name {
     font-family: 'Unbounded', sans-serif;
-    font-weight: 900;
-    font-size: 18px;
+    font-weight: 800;
+    font-size: clamp(7px, 1.8vw, 9px);
     color: var(--chocolate);
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 0.3px;
+    margin-top: 2px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    line-height: 1;
   }
 
-  .tap-counter span {
-    color: var(--hot-pink);
-    font-size: 24px;
+  /* Нижняя часть: лоток + ручка */
+  .machine-bottom {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 3vw, 20px);
+    margin-top: clamp(12px, 3vw, 20px);
   }
 
-  /* Лоток для капсулы */
   .tray {
-    margin-top: 20px;
+    flex: 1;
     background: var(--cream);
-    border-radius: 20px;
-    padding: 20px;
-    border: 4px solid var(--chocolate);
-    min-height: 100px;
+    border-radius: clamp(12px, 3vw, 18px);
+    padding: clamp(10px, 2.5vw, 16px);
+    border: 3px solid var(--chocolate);
+    min-height: clamp(60px, 15vw, 80px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -309,39 +281,237 @@
   .tray-empty {
     font-family: 'Unbounded', sans-serif;
     font-weight: 700;
-    font-size: 14px;
+    font-size: clamp(9px, 2.2vw, 11px);
     color: #999;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
+    text-align: center;
   }
 
   .falling-capsule {
-    width: 60px;
-    height: 70px;
-    border-radius: 30px 30px 20px 20px;
-    border: 4px solid var(--chocolate);
+    width: clamp(40px, 10vw, 55px);
+    height: clamp(50px, 12vw, 65px);
+    border-radius: 40% 40% 30% 30%;
+    border: 3px solid var(--chocolate);
     position: absolute;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 28px;
-    box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
-    animation: fall 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    font-size: clamp(22px, 6vw, 30px);
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+    animation: capsuleFall 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   }
 
-  @keyframes fall {
+  @keyframes capsuleFall {
     0% {
-      top: -100px;
+      top: -80px;
       opacity: 0;
-      transform: rotate(0deg);
+      transform: rotate(0deg) scale(0.8);
     }
-    50% {
-      opacity: 1;
+    30% { opacity: 1; }
+    70% {
+      top: 50%;
+      transform: rotate(540deg) scale(1.1);
+    }
+    85% {
+      top: 30%;
+      transform: rotate(600deg) scale(0.95);
     }
     100% {
-      top: 15px;
-      transform: rotate(360deg);
+      top: 50%;
+      transform: translateY(-50%) rotate(720deg) scale(1);
     }
+  }
+
+  /* Ручка автомата */
+  .lever-container {
+    position: relative;
+    width: clamp(50px, 13vw, 70px);
+    height: clamp(100px, 26vw, 140px);
+    flex-shrink: 0;
+  }
+
+  .lever-base {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(30px, 8vw, 40px);
+    height: clamp(20px, 5vw, 28px);
+    background: var(--chocolate);
+    border-radius: 8px 8px 4px 4px;
+  }
+
+  .lever {
+    position: absolute;
+    bottom: clamp(15px, 4vw, 22px);
+    left: 50%;
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(0deg);
+    width: clamp(10px, 2.5vw, 14px);
+    height: clamp(70px, 18vw, 100px);
+    background: linear-gradient(90deg, #888 0%, #ccc 50%, #888 100%);
+    border-radius: 6px;
+    border: 2px solid var(--chocolate);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+  }
+
+  .lever::before {
+    content: '';
+    position: absolute;
+    top: clamp(-18px, -4.5vw, -24px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(28px, 7vw, 38px);
+    height: clamp(28px, 7vw, 38px);
+    background: radial-gradient(circle at 30% 30%, var(--hot-pink), #c41e5a);
+    border-radius: 50%;
+    border: 3px solid var(--chocolate);
+    box-shadow: 2px 2px 0 var(--chocolate), inset -3px -3px 0 rgba(0,0,0,0.2);
+  }
+
+  .lever.turn-1 {
+    transform: translateX(-50%) rotate(90deg);
+  }
+
+  .lever.turn-2 {
+    transform: translateX(-50%) rotate(180deg);
+  }
+
+  .lever.shake {
+    animation: leverShake 0.3s ease-in-out;
+  }
+
+  @keyframes leverShake {
+    0%, 100% { transform: translateX(-50%) rotate(var(--current-rotation, 0deg)); }
+    25% { transform: translateX(-50%) rotate(calc(var(--current-rotation, 0deg) - 5deg)); }
+    75% { transform: translateX(-50%) rotate(calc(var(--current-rotation, 0deg) + 5deg)); }
+  }
+
+  .lever-hint {
+    position: absolute;
+    bottom: clamp(-22px, -5.5vw, -28px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: clamp(8px, 2vw, 10px);
+    color: var(--chocolate);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  /* Модалка "Открыть?" */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 24, 16, 0.7);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.active {
+    display: flex;
+    animation: modalFadeIn 0.3s ease-out;
+  }
+
+  @keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal-card {
+    background: white;
+    border-radius: clamp(24px, 6vw, 36px);
+    padding: clamp(24px, 6vw, 36px) clamp(20px, 5vw, 28px);
+    border: 4px solid var(--chocolate);
+    box-shadow: 8px 8px 0 var(--chocolate);
+    text-align: center;
+    max-width: 340px;
+    width: 100%;
+    animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes modalPop {
+    from { transform: scale(0.7) rotate(-5deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .modal-capsule {
+    width: clamp(70px, 18vw, 90px);
+    height: clamp(85px, 22vw, 110px);
+    margin: 0 auto 16px;
+    border-radius: 40% 40% 30% 30%;
+    border: 4px solid var(--chocolate);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(36px, 9vw, 48px);
+    box-shadow: 4px 4px 0 var(--chocolate);
+    animation: modalCapsuleBounce 1s ease-in-out infinite;
+  }
+
+  @keyframes modalCapsuleBounce {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-8px) rotate(3deg); }
+  }
+
+  .modal-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: clamp(18px, 5vw, 24px);
+    color: var(--chocolate);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+  }
+
+  .modal-subtitle {
+    font-size: clamp(13px, 3.5vw, 15px);
+    font-weight: 700;
+    color: #666;
+    margin-bottom: 20px;
+  }
+
+  .modal-buttons {
+    display: flex;
+    gap: 10px;
+  }
+
+  .modal-btn {
+    flex: 1;
+    padding: clamp(12px, 3vw, 16px);
+    border: 3px solid var(--chocolate);
+    border-radius: clamp(14px, 3.5vw, 20px);
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: clamp(13px, 3.5vw, 15px);
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 3px 3px 0 var(--chocolate);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .modal-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--chocolate);
+  }
+
+  .modal-btn.yes {
+    background: var(--hot-pink);
+    color: white;
+  }
+
+  .modal-btn.no {
+    background: var(--cream);
+    color: var(--chocolate);
   }
 
   /* Экран гороскопа */
@@ -353,123 +523,99 @@
   .horoscope-screen.active { display: block; }
 
   @keyframes slideUp {
-    from { opacity: 0; transform: translateY(40px) rotate(-2deg); }
-    to { opacity: 1; transform: translateY(0) rotate(0deg); }
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   .back-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     background: white;
     border: 3px solid var(--chocolate);
-    padding: 12px 20px;
+    padding: 10px 16px;
     border-radius: 50px;
     font-family: 'Inter', sans-serif;
     font-weight: 800;
-    font-size: 14px;
+    font-size: 13px;
     color: var(--chocolate);
     cursor: pointer;
-    box-shadow: 4px 4px 0 var(--chocolate);
-    margin-bottom: 20px;
+    box-shadow: 3px 3px 0 var(--chocolate);
+    margin-bottom: 16px;
     transition: all 0.2s;
   }
 
   .back-btn:active {
     transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 var(--chocolate);
+    box-shadow: 1px 1px 0 var(--chocolate);
   }
 
   .horoscope-card {
     background: white;
-    border-radius: 32px;
-    padding: 32px 24px;
+    border-radius: clamp(24px, 6vw, 32px);
+    padding: clamp(24px, 6vw, 32px) clamp(18px, 4.5vw, 24px);
     position: relative;
-    box-shadow: 8px 8px 0 var(--chocolate);
+    box-shadow: 6px 6px 0 var(--chocolate);
     border: 4px solid var(--chocolate);
     overflow: hidden;
   }
 
   .top-stripe {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
+    top: 0; left: 0; right: 0;
     height: 8px;
     background: repeating-linear-gradient(
       90deg,
-      var(--hot-pink) 0px,
-      var(--hot-pink) 20px,
-      var(--electric-yellow) 20px,
-      var(--electric-yellow) 40px,
-      var(--acid-green) 40px,
-      var(--acid-green) 60px
+      var(--hot-pink) 0px, var(--hot-pink) 20px,
+      var(--electric-yellow) 20px, var(--electric-yellow) 40px,
+      var(--acid-green) 40px, var(--acid-green) 60px
     );
-  }
-
-  .dopamine-badge {
-    position: absolute;
-    top: 20px;
-    right: -10px;
-    background: var(--hot-pink);
-    color: white;
-    padding: 10px 16px;
-    border-radius: 50px;
-    font-family: 'Unbounded', sans-serif;
-    font-size: 11px;
-    font-weight: 900;
-    transform: rotate(15deg);
-    box-shadow: 3px 3px 0 var(--chocolate);
-    border: 3px solid var(--chocolate);
-    z-index: 2;
-    text-transform: uppercase;
-    letter-spacing: 1px;
   }
 
   .sign-header {
     text-align: center;
-    margin-top: 20px;
+    margin-top: 16px;
   }
 
   .sign-emoji-big {
-    font-size: 100px;
+    font-size: clamp(70px, 18vw, 100px);
     display: block;
-    filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.2));
+    filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.2));
     animation: float 3s ease-in-out infinite;
   }
 
   @keyframes float {
     0%, 100% { transform: translateY(0) rotate(-3deg); }
-    50% { transform: translateY(-10px) rotate(3deg); }
+    50% { transform: translateY(-8px) rotate(3deg); }
   }
 
   .sign-name-big {
     font-family: 'Unbounded', sans-serif;
     font-weight: 900;
-    font-size: 42px;
+    font-size: clamp(32px, 9vw, 42px);
     color: var(--chocolate);
-    margin-top: 12px;
+    margin-top: 8px;
     text-transform: uppercase;
     letter-spacing: -1px;
-    text-shadow: 3px 3px 0 var(--electric-yellow);
+    text-shadow: 2px 2px 0 var(--electric-yellow);
   }
 
   .sign-date-big {
     font-family: 'Inter', sans-serif;
-    font-size: 14px;
+    font-size: clamp(12px, 3vw, 14px);
     color: var(--terracotta);
     font-weight: 800;
-    margin-top: 8px;
+    margin-top: 6px;
     text-transform: uppercase;
     letter-spacing: 2px;
   }
 
   .info-block {
-    margin-top: 24px;
-    padding: 20px;
-    border-radius: 20px;
+    margin-top: clamp(14px, 3.5vw, 20px);
+    padding: clamp(14px, 3.5vw, 18px);
+    border-radius: clamp(14px, 3.5vw, 18px);
     border: 3px solid var(--chocolate);
-    box-shadow: 4px 4px 0 var(--chocolate);
+    box-shadow: 3px 3px 0 var(--chocolate);
   }
 
   .info-block.vibe { background: var(--electric-yellow); }
@@ -479,10 +625,10 @@
 
   .info-label {
     font-family: 'Unbounded', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2px;
+    font-size: clamp(9px, 2.2vw, 11px);
+    letter-spacing: 1.5px;
     font-weight: 900;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     text-transform: uppercase;
   }
 
@@ -493,7 +639,7 @@
   .info-block.advice .info-label { color: var(--chocolate); }
 
   .info-text {
-    font-size: 18px;
+    font-size: clamp(15px, 4vw, 18px);
     font-weight: 800;
     line-height: 1.3;
   }
@@ -505,44 +651,43 @@
   .info-block.advice .info-text { color: var(--chocolate); }
 
   .info-text.big {
-    font-size: 24px;
+    font-size: clamp(20px, 5.5vw, 24px);
     font-family: 'Unbounded', sans-serif;
     font-weight: 900;
   }
 
   .actions {
     display: flex;
-    gap: 12px;
-    margin-top: 24px;
+    gap: 10px;
+    margin-top: clamp(16px, 4vw, 24px);
   }
 
   .action-btn {
     flex: 1;
-    padding: 16px;
+    padding: clamp(12px, 3vw, 16px);
     border: 3px solid var(--chocolate);
-    border-radius: 20px;
+    border-radius: clamp(14px, 3.5vw, 20px);
     font-family: 'Inter', sans-serif;
     font-weight: 900;
-    font-size: 14px;
+    font-size: clamp(12px, 3vw, 14px);
     cursor: pointer;
     transition: all 0.2s;
-    box-shadow: 4px 4px 0 var(--chocolate);
+    box-shadow: 3px 3px 0 var(--chocolate);
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
   }
 
   .action-btn:active {
     transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 var(--chocolate);
+    box-shadow: 1px 1px 0 var(--chocolate);
   }
 
   .action-btn.share { background: var(--terracotta); color: white; }
   .action-btn.random { background: var(--electric-yellow); color: var(--chocolate); }
 
   @media (max-width: 360px) {
-    .logo { font-size: 40px; }
-    .capsule { width: 45px; height: 55px; font-size: 20px; }
-    .sign-name-big { font-size: 36px; }
+    .capsule-name { font-size: 7px; }
+    .lever-hint { font-size: 8px; }
   }
 </style>
 </head>
@@ -567,27 +712,40 @@
           <div class="capsules" id="capsulesGrid"></div>
         </div>
 
-        <div class="button-container">
-          <button class="machine-button" id="machineButton" onclick="tapMachine()">
-            <div class="button-text">ТАПНИ<br>3 РАЗА</div>
-          </button>
-          <div class="tap-counter">Тапов: <span id="tapCount">0</span>/3</div>
-        </div>
+        <div class="machine-bottom">
+          <div class="tray" id="tray">
+            <div class="tray-empty">Твоя капсула<br>появится здесь</div>
+          </div>
 
-        <div class="tray" id="tray">
-          <div class="tray-empty">Здесь появится твоя капсула</div>
+          <div class="lever-container">
+            <div class="lever" id="lever" onclick="pullLever()"></div>
+            <div class="lever-base"></div>
+            <div class="lever-hint" id="leverHint">КРУТИ</div>
+          </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка "Открыть?" -->
+  <div class="modal-overlay" id="openModal">
+    <div class="modal-card">
+      <div class="modal-capsule" id="modalCapsule"></div>
+      <div class="modal-title">Открыть?</div>
+      <div class="modal-subtitle">Узнай, что приготовили звёзды</div>
+      <div class="modal-buttons">
+        <button class="modal-btn no" onclick="closeModal()">Не-а</button>
+        <button class="modal-btn yes" onclick="openCapsule()">Да!</button>
       </div>
     </div>
   </div>
 
   <!-- Экран гороскопа -->
   <div id="horoscopeScreen" class="horoscope-screen">
-    <button class="back-btn" onclick="showMain()">← Назад к автомату</button>
+    <button class="back-btn" onclick="showMain()">← К автомату</button>
 
     <div class="horoscope-card">
       <div class="top-stripe"></div>
-      <div class="dopamine-badge">100% ДОФАМИН</div>
 
       <div class="sign-header">
         <span class="sign-emoji-big" id="signEmoji"></span>
@@ -625,24 +783,21 @@
 
 <script>
   const tg = window.Telegram?.WebApp;
-  if (tg) {
-    tg.ready();
-    tg.expand();
-  }
+  if (tg) { tg.ready(); tg.expand(); }
 
   const zodiacSigns = [
-    { id: 'aries', name: 'Овен', emoji: '♈', dates: '21.03 – 19.04' },
-    { id: 'taurus', name: 'Телец', emoji: '♉', dates: '20.04 – 20.05' },
-    { id: 'gemini', name: 'Близнецы', emoji: '♊', dates: '21.05 – 20.06' },
-    { id: 'cancer', name: 'Рак', emoji: '♋', dates: '21.06 – 22.07' },
-    { id: 'leo', name: 'Лев', emoji: '♌', dates: '23.07 – 22.08' },
-    { id: 'virgo', name: 'Дева', emoji: '♍', dates: '23.08 – 22.09' },
-    { id: 'libra', name: 'Весы', emoji: '♎', dates: '23.09 – 22.10' },
-    { id: 'scorpio', name: 'Скорпион', emoji: '♏', dates: '23.10 – 21.11' },
-    { id: 'sagittarius', name: 'Стрелец', emoji: '♐', dates: '22.11 – 21.12' },
-    { id: 'capricorn', name: 'Козерог', emoji: '♑', dates: '22.12 – 19.01' },
-    { id: 'aquarius', name: 'Водолей', emoji: '♒', dates: '20.01 – 18.02' },
-    { id: 'pisces', name: 'Рыбы', emoji: '♓', dates: '19.02 – 20.03' }
+    { id: 'aries', name: 'Овен', emoji: '♈', dates: '21.03 – 19.04', color: '#FF6B9D' },
+    { id: 'taurus', name: 'Телец', emoji: '♉', dates: '20.04 – 20.05', color: '#FFB84D' },
+    { id: 'gemini', name: 'Близнецы', emoji: '♊', dates: '21.05 – 20.06', color: '#FFD93D' },
+    { id: 'cancer', name: 'Рак', emoji: '♋', dates: '21.06 – 22.07', color: '#6BCF7F' },
+    { id: 'leo', name: 'Лев', emoji: '♌', dates: '23.07 – 22.08', color: '#FF8C42' },
+    { id: 'virgo', name: 'Дева', emoji: '♍', dates: '23.08 – 22.09', color: '#4ECDC4' },
+    { id: 'libra', name: 'Весы', emoji: '♎', dates: '23.09 – 22.10', color: '#45B7D1' },
+    { id: 'scorpio', name: 'Скорпион', emoji: '♏', dates: '23.10 – 21.11', color: '#DDA0DD' },
+    { id: 'sagittarius', name: 'Стрелец', emoji: '♐', dates: '22.11 – 21.12', color: '#FF69B4' },
+    { id: 'capricorn', name: 'Козерог', emoji: '♑', dates: '22.12 – 19.01', color: '#8B6F47' },
+    { id: 'aquarius', name: 'Водолей', emoji: '♒', dates: '20.01 – 18.02', color: '#87CEEB' },
+    { id: 'pisces', name: 'Рыбы', emoji: '♓', dates: '19.02 – 20.03', color: '#9370DB' }
   ];
 
   const predictions = {
@@ -664,8 +819,8 @@
   const advices = ["Не пиши бывшему. Даже если очень хочется.", "Выпей воды. Прямо сейчас. Серьёзно.", "Позвони маме. Она скучает.", "Сделай то, что откладывал. Хотя бы маленькую часть.", "Не сравнивай себя с другими. Ты — это ты.", "Отдохни, если устал. Это не лень, это забота.", "Напиши тому, о ком думаешь. Жизнь коротка.", "Купи то, что давно хотел. Ты заслужил.", "Прогуляйся. Свежий воздух решает.", "Посмейся над собой. Это полезно."];
 
   let currentSign = null;
-  let tapCount = 0;
   let selectedCapsule = null;
+  let leverTurns = 0;
 
   function getDailyPrediction(signId) {
     const today = new Date();
@@ -694,65 +849,58 @@
     return ((dayOfYear * 7 + signIndex * 3) % 99) + 1;
   }
 
-  // Рендер капсул
   function renderCapsules() {
     const grid = document.getElementById('capsulesGrid');
     grid.innerHTML = zodiacSigns.map((sign, index) => `
-      <div class="capsule" onclick="selectCapsule(${index})" data-index="${index}">
-        ${sign.emoji}
+      <div class="capsule" onclick="selectCapsule(${index})" data-index="${index}" style="background: ${sign.color}">
+        <span class="capsule-emoji">${sign.emoji}</span>
+        <span class="capsule-name">${sign.name}</span>
       </div>
     `).join('');
   }
 
-  // Выбор капсулы
   function selectCapsule(index) {
     selectedCapsule = zodiacSigns[index];
     
-    // Визуальный фидбек
     document.querySelectorAll('.capsule').forEach((cap, i) => {
-      if (i === index) {
-        cap.style.transform = 'scale(1.1)';
-        cap.style.boxShadow = '5px 5px 0 var(--chocolate)';
-      } else {
-        cap.style.transform = 'scale(1)';
-        cap.style.boxShadow = '3px 3px 0 rgba(0,0,0,0.2)';
-      }
+      cap.classList.toggle('selected', i === index);
     });
 
-    if (tg?.HapticFeedback) {
-      tg.HapticFeedback.impactOccurred('light');
-    }
+    if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
   }
 
-  // Тап по кнопке автомата
-  function tapMachine() {
+  function pullLever() {
     if (!selectedCapsule) {
-      alert('Сначала выбери капсулу со своим знаком! 👆');
+      // Трясём ручку, показываем что нужен выбор
+      const lever = document.getElementById('lever');
+      lever.classList.add('shake');
+      setTimeout(() => lever.classList.remove('shake'), 300);
+      
+      if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('warning');
       return;
     }
 
-    tapCount++;
-    document.getElementById('tapCount').textContent = tapCount;
-
-    // Анимация кнопки
-    const button = document.getElementById('machineButton');
-    button.style.transform = 'translate(3px, 3px)';
-    button.style.boxShadow = '3px 3px 0 var(--chocolate)';
+    leverTurns++;
+    const lever = document.getElementById('lever');
+    const hint = document.getElementById('leverHint');
+    
+    lever.style.setProperty('--current-rotation', `${(leverTurns - 1) * 90}deg`);
+    lever.classList.add('shake');
     setTimeout(() => {
-      button.style.transform = '';
-      button.style.boxShadow = '';
-    }, 100);
+      lever.classList.remove('shake');
+      lever.className = 'lever' + (leverTurns === 1 ? ' turn-1' : leverTurns === 2 ? ' turn-2' : '');
+    }, 300);
 
-    if (tg?.HapticFeedback) {
-      tg.HapticFeedback.impactOccurred('light');
-    }
+    if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
 
-    if (tapCount >= 3) {
-      setTimeout(() => dropCapsule(), 300);
+    if (leverTurns === 1) {
+      hint.textContent = 'ЕЩЁ!';
+    } else if (leverTurns >= 2) {
+      hint.textContent = 'ГОТОВО';
+      setTimeout(() => dropCapsule(), 500);
     }
   }
 
-  // Падение капсулы
   function dropCapsule() {
     const tray = document.getElementById('tray');
     tray.innerHTML = '';
@@ -760,17 +908,42 @@
     const capsule = document.createElement('div');
     capsule.className = 'falling-capsule';
     capsule.textContent = selectedCapsule.emoji;
-    capsule.style.background = getComputedStyle(document.querySelector(`.capsule[data-index="${zodiacSigns.indexOf(selectedCapsule)}"]`)).background;
+    capsule.style.background = selectedCapsule.color;
     
     tray.appendChild(capsule);
 
-    if (tg?.HapticFeedback) {
-      tg.HapticFeedback.impactOccurred('heavy');
-    }
+    if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('heavy');
 
-    setTimeout(() => {
-      showHoroscope(selectedCapsule.id);
-    }, 1500);
+    setTimeout(() => showOpenModal(), 1300);
+  }
+
+  function showOpenModal() {
+    const modal = document.getElementById('openModal');
+    const modalCapsule = document.getElementById('modalCapsule');
+    modalCapsule.textContent = selectedCapsule.emoji;
+    modalCapsule.style.background = selectedCapsule.color;
+    modal.classList.add('active');
+    
+    if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+  }
+
+  function closeModal() {
+    document.getElementById('openModal').classList.remove('active');
+    // Сброс ручки
+    resetLever();
+  }
+
+  function openCapsule() {
+    document.getElementById('openModal').classList.remove('active');
+    showHoroscope(selectedCapsule.id);
+  }
+
+  function resetLever() {
+    leverTurns = 0;
+    const lever = document.getElementById('lever');
+    const hint = document.getElementById('leverHint');
+    lever.className = 'lever';
+    hint.textContent = 'КРУТИ';
   }
 
   function showHoroscope(signId) {
@@ -796,14 +969,10 @@
     document.getElementById('mainScreen').style.display = 'block';
     
     // Сброс
-    tapCount = 0;
     selectedCapsule = null;
-    document.getElementById('tapCount').textContent = '0';
-    document.getElementById('tray').innerHTML = '<div class="tray-empty">Здесь появится твоя капсула</div>';
-    document.querySelectorAll('.capsule').forEach(cap => {
-      cap.style.transform = 'scale(1)';
-      cap.style.boxShadow = '3px 3px 0 rgba(0,0,0,0.2)';
-    });
+    document.getElementById('tray').innerHTML = '<div class="tray-empty">Твоя капсула<br>появится здесь</div>';
+    document.querySelectorAll('.capsule').forEach(cap => cap.classList.remove('selected'));
+    resetLever();
   }
 
   function shareHoroscope() {
@@ -811,9 +980,7 @@
     const text = `🔮 ${currentSign.name} на сегодня:\n\n${getDailyPrediction(currentSign.id)}\n\nВайб дня: ${getDailyVibe(currentSign.id)}\nСовет: ${getDailyAdvice(currentSign.id)}\nЧисло удачи: ${getLuckyNumber(currentSign.id)}\n\n#ZodiacMachine #гороскоп`;
     
     navigator.clipboard?.writeText(text).then(() => {
-      if (tg?.HapticFeedback) {
-        tg.HapticFeedback.notificationOccurred('success');
-      }
+      if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
       alert('Скопировано! Скинь другу 💀');
     });
   }
